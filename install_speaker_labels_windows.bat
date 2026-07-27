@@ -22,7 +22,7 @@ if errorlevel 1 goto :failed
 echo.
 echo Speaker-label support is installed.
 echo Before first use, accept the Community-1 model terms on Hugging Face.
-echo Run setup_huggingface_token_windows.bat once to save your token securely.
+echo Run setup_huggingface_token_windows.bat once to save your token in the Hugging Face login cache.
 echo Then double-click run_with_speakers_windows.bat.
 echo.
 pause
