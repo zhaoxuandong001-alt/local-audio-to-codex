@@ -1,0 +1,37 @@
+{
+  "name": "local-audio-to-codex",
+  "version": "0.1.0",
+  "description": "Transcribe local recordings with faster-whisper and turn transcripts into structured Codex outputs.",
+  "author": {
+    "name": "Joshua Dong",
+    "url": "https://github.com/zhaoxuandong001-alt"
+  },
+  "homepage": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
+  "repository": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "codex",
+    "faster-whisper",
+    "meeting-notes",
+    "speech-to-text"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Local Audio to Codex",
+    "shortDescription": "Local transcription and structured meeting follow-up",
+    "longDescription": "Turn local meeting recordings and voice memos into timestamped transcripts, structured JSON, and faithful Codex summaries without sending the source audio to a transcription API.",
+    "developerName": "Joshua Dong",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
+    "defaultPrompt": [
+      "Transcribe my latest recording and summarize it.",
+      "Extract decisions and action items from this audio.",
+      "Turn this voice memo into a follow-up email."
+    ]
+  }
+}

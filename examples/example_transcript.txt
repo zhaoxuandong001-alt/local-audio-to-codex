@@ -1,0 +1,4 @@
+[00:00:00 - 00:00:06] We agreed to publish the updated help center on Friday.
+[00:00:07 - 00:00:13] Morgan will finish the FAQ review by Wednesday afternoon.
+[00:00:14 - 00:00:20] Alex will confirm the final link before Thursday's customer email.
+[00:00:21 - 00:00:28] We still need to decide whether translated pages are included in this release.
