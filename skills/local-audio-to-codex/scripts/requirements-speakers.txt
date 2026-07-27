@@ -1,0 +1,5 @@
+torch==2.11.0
+torchaudio==2.11.0
+pyannote.audio==4.0.7
+imageio-ffmpeg==0.6.0
+soundfile==0.14.0

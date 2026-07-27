@@ -1,7 +1,7 @@
 {
   "name": "local-audio-to-codex",
-  "version": "0.1.0",
-  "description": "Transcribe local recordings with faster-whisper and turn transcripts into structured Codex outputs.",
+  "version": "0.2.0",
+  "description": "Transcribe local recordings with faster-whisper, optionally label speakers with pyannote, and create structured Codex outputs.",
   "author": {
     "name": "Joshua Dong",
     "url": "https://github.com/zhaoxuandong001-alt"
@@ -14,13 +14,15 @@
     "codex",
     "faster-whisper",
     "meeting-notes",
+    "pyannote",
+    "speaker-diarization",
     "speech-to-text"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Local Audio to Codex",
-    "shortDescription": "Local transcription and structured meeting follow-up",
-    "longDescription": "Turn local meeting recordings and voice memos into timestamped transcripts, structured JSON, and faithful Codex summaries without sending the source audio to a transcription API.",
+    "shortDescription": "Local transcription with optional speaker labels",
+    "longDescription": "Turn local meeting recordings and voice memos into timestamped transcripts, optional generic pyannote speaker labels, structured JSON, and faithful Codex summaries without sending the source audio to a transcription API.",
     "developerName": "Joshua Dong",
     "category": "Productivity",
     "capabilities": [

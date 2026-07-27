@@ -1,0 +1,1 @@
+-r skills/local-audio-to-codex/scripts/requirements-speakers.txt
