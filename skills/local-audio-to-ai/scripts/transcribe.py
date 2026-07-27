@@ -191,7 +191,7 @@ def load_audio_for_diarization(recording: Path) -> dict[str, Any]:
             "Run install_speaker_labels_windows.bat first."
         ) from exc
 
-    with tempfile.TemporaryDirectory(prefix="local-audio-to-codex-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="local-audio-to-ai-") as temp_dir:
         wav_path = Path(temp_dir) / "audio_16k_mono.wav"
         command = [
             imageio_ffmpeg.get_ffmpeg_exe(),

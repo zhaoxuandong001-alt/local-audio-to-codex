@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Audio to AI"
+  short_description: "Transcribe local audio with optional speaker labels"
+  default_prompt: "Use $local-audio-to-ai to transcribe my latest local recording and create a meeting summary with action items."

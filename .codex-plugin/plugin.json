@@ -1,17 +1,17 @@
 {
-  "name": "local-audio-to-codex",
-  "version": "0.2.0",
-  "description": "Transcribe local recordings with faster-whisper, optionally label speakers with pyannote, and create structured Codex outputs.",
+  "name": "local-audio-to-ai",
+  "version": "0.3.0",
+  "description": "Transcribe local recordings with faster-whisper, optionally label speakers with pyannote, and create platform-neutral AI-ready outputs.",
   "author": {
     "name": "Joshua Dong",
     "url": "https://github.com/zhaoxuandong001-alt"
   },
-  "homepage": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
-  "repository": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
+  "homepage": "https://github.com/zhaoxuandong001-alt/local-audio-to-ai",
+  "repository": "https://github.com/zhaoxuandong001-alt/local-audio-to-ai",
   "license": "MIT",
   "keywords": [
     "audio",
-    "codex",
+    "ai",
     "faster-whisper",
     "meeting-notes",
     "pyannote",
@@ -20,16 +20,16 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Local Audio to Codex",
+    "displayName": "Local Audio to AI",
     "shortDescription": "Local transcription with optional speaker labels",
-    "longDescription": "Turn local meeting recordings and voice memos into timestamped transcripts, optional generic pyannote speaker labels, structured JSON, and faithful Codex summaries without sending the source audio to a transcription API.",
+    "longDescription": "Turn local meeting recordings and voice memos into timestamped transcripts, optional generic pyannote speaker labels, and structured files ready for any AI platform without sending the source audio to a transcription API.",
     "developerName": "Joshua Dong",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://github.com/zhaoxuandong001-alt/local-audio-to-codex",
+    "websiteURL": "https://github.com/zhaoxuandong001-alt/local-audio-to-ai",
     "defaultPrompt": [
       "Transcribe my latest recording and summarize it.",
       "Extract decisions and action items from this audio.",
