@@ -8,7 +8,7 @@ if not defined PYTHON_EXE if exist "%LocalAppData%\Programs\Python\Python312\pyt
 if not defined PYTHON_EXE if exist "%LocalAppData%\Programs\Python\Python310\python.exe" set "PYTHON_EXE=%LocalAppData%\Programs\Python\Python310\python.exe"
 if not defined PYTHON_EXE set "PYTHON_EXE=python"
 
-set "VENV_DIR=%LocalAppData%\LocalAudioToAI\venv"
+set "VENV_DIR=%LocalAppData%\AudioToBrief\venv"
 set "VENV_PYTHON=%VENV_DIR%\Scripts\python.exe"
 
 "%PYTHON_EXE%" --version >nul 2>&1

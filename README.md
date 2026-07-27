@@ -1,12 +1,12 @@
-# Local Audio to AI
+# Audio to Brief
 
-A local-first Windows workflow that turns meeting recordings and voice memos into timestamped transcripts, structured JSON, and source material ready for any AI platform.
+A local-first Windows workflow that turns meeting recordings and voice memos into timestamped transcripts, optional speaker-labelled conversations, structured briefs, decisions, and action items.
 
 ```text
-recording -> local faster-whisper -> optional pyannote speaker labels -> transcript + JSON -> any AI platform
+recording -> local faster-whisper -> optional pyannote speaker labels -> transcript + JSON -> brief + decisions + action items
 ```
 
-Drop in an audio file, run one Windows launcher, then use the transcript with ChatGPT, Claude, Gemini, Codex, a local model, or your own AI automation to create summaries, decisions, action items, follow-up emails, test scripts, or structured reports.
+Drop in an audio file, run one Windows launcher, then turn the transcript into a concise brief with ChatGPT, Claude, Gemini, Codex, a local model, or your own AI automation.
 
 ## What it does
 
@@ -101,13 +101,13 @@ Create a phone-ready test script from this onboarding transcript.
 The core transcription workflow does not require Codex. Codex users can optionally install the bundled skill from GitHub:
 
 ```text
-Use $skill-installer to install the skill from https://github.com/zhaoxuandong001-alt/local-audio-to-ai/tree/main/skills/local-audio-to-ai
+Use $skill-installer to install the skill from https://github.com/zhaoxuandong001-alt/audio-to-brief/tree/main/skills/audio-to-brief
 ```
 
 On the next turn, invoke it directly:
 
 ```text
-Use $local-audio-to-ai to transcribe my latest recording and create a meeting summary with action items.
+Use $audio-to-brief to transcribe my latest recording and create a meeting brief with action items.
 ```
 
 The repository also includes a skills-only manifest under `.codex-plugin/` for optional Codex plugin packaging.
@@ -117,7 +117,7 @@ The repository also includes a skills-only manifest under `.codex-plugin/` for o
 After running the installer, the tool environment is stored outside OneDrive to avoid Windows path-length and sync problems:
 
 ```powershell
-& "$env:LocalAppData\LocalAudioToAI\venv\Scripts\python.exe" .\skills\local-audio-to-ai\scripts\transcribe.py "C:\path\to\meeting.m4a" --output-dir .\outputs
+& "$env:LocalAppData\AudioToBrief\venv\Scripts\python.exe" .\skills\audio-to-brief\scripts\transcribe.py "C:\path\to\meeting.m4a" --output-dir .\outputs
 ```
 
 Useful options:
@@ -150,9 +150,11 @@ outputs/
 
 The JSON contains the source filename, detected language, model, device, timestamps, and transcript segments. When speaker labels are enabled, it also records the generic label for each segment, speaker count, pyannote model, and diarization device. It intentionally stores only the source filename, not the original absolute path or Hugging Face token.
 
+When the bundled Skill prepares a standard meeting deliverable, it saves `meeting_brief.md` beside that run's transcript and JSON.
+
 ## Current limitations
 
-- Version 0.3 is focused on Windows.
+- Version 0.4 is focused on Windows.
 - Speaker diarization is optional and may make mistakes, especially with overlapping speech, short turns, or similar voices.
 - Generic speaker labels do not identify people's real names.
 - Speech recognition can mishear names, numbers, and specialist terms.

@@ -1,4 +1,4 @@
-# Meeting Summary
+# Meeting Brief
 
 ## Overview
 

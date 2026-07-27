@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audio to Brief"
+  short_description: "Turn local audio into a structured brief"
+  default_prompt: "Use $audio-to-brief to transcribe my latest local recording and create a meeting brief with action items."
