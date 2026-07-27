@@ -1,6 +1,6 @@
 ---
 name: local-audio-to-codex
-description: Transcribe local meeting recordings and voice memos with the bundled faster-whisper script, then turn the transcript into a faithful summary, decisions, action items, open questions, email drafts, or other useful deliverables. Use for local mp3, wav, m4a, mp4, aac, flac, ogg, or wma files, or when the user already has a transcript to analyze. Do not use for live calls, cloud transcription, or automatic speaker identification.
+description: Transcribe local meeting recordings and voice memos with the bundled faster-whisper script, optionally add generic speaker labels with pyannote, then turn the transcript into a faithful summary, decisions, action items, open questions, email drafts, or other useful deliverables. Use for local mp3, wav, m4a, mp4, aac, flac, ogg, or wma files, or when the user already has a transcript to analyze. Do not use for live calls, cloud transcription, or real-name voice identification.
 ---
 
 # Local Audio to Codex
@@ -20,10 +20,11 @@ Turn a local recording into a timestamped transcript, then convert that transcri
    - Never commit recordings, transcripts, tokens, or generated meeting data unless the user explicitly requests it.
 
 3. Select Python.
-   - Prefer `<workspace>/.venv/Scripts/python.exe` on Windows when it exists.
+   - In a cloned Windows repository, prefer `%LocalAppData%/LocalAudioToCodex/venv/Scripts/python.exe` when it exists.
    - Otherwise use Python 3.11 or 3.12 with `faster-whisper` installed.
    - When working from a cloned repository, use `install_windows.bat` if setup is needed.
    - When the skill is installed by itself, install `scripts/requirements.txt` into a user-approved virtual environment before running transcription.
+   - Speaker labels are optional. Install `scripts/requirements-speakers.txt` only when the user requests them. In a cloned repository, `install_speaker_labels_windows.bat` performs this optional install.
 
 4. Run transcription.
 
@@ -33,9 +34,18 @@ Turn a local recording into a timestamped transcript, then convert that transcri
 
    Use `--model-size tiny.en` for a quick English test, `--model-size small` for the default workflow, or `--model-size medium` when higher accuracy matters more than speed. Use `--language <code>` only when the language is known; otherwise keep automatic detection.
 
+   When the user requests speaker separation, first confirm that they accepted the terms for `pyannote/speaker-diarization-community-1` and have their own Hugging Face access token. Never print it or place it in project files, outputs, or Git. Use `HF_TOKEN`, the user's existing Hugging Face login cache, or the secure interactive prompt. In a cloned Windows repository, `setup_huggingface_token_windows.bat` can save it through the official Hugging Face login flow for the current Windows user. Then add:
+
+   ```text
+   --speaker-labels
+   ```
+
+   Add `--expected-speakers <N>` only when the user knows how many people are in the recording. Omit it to let pyannote estimate the count.
+
 5. Read the generated `transcript.txt` and `segments.json`.
    - Treat recognition errors and uncertain names as uncertainty.
-   - Do not infer speaker identities. Version 0.1 does not perform speaker diarization.
+   - With speaker labels enabled, treat `Speaker 1`, `Speaker 2`, and similar values as generic voice clusters, not real identities.
+   - Do not infer a person's name from a generic speaker label.
    - Use the source transcript as evidence for every conclusion.
 
 6. Produce the requested deliverable.
@@ -52,6 +62,7 @@ Turn a local recording into a timestamped transcript, then convert that transcri
 
 - Confirm the transcript and JSON paths.
 - State which Whisper model and device were used.
+- State whether speaker labels were enabled and, if so, how many generic speakers were found.
 - Distinguish transcript facts from Codex recommendations.
 - Mention any missing owners, dates, unclear names, or low-confidence passages.
-- Never claim that speaker identification or a fully offline Codex analysis occurred.
+- Never claim that pyannote identified real people or that the Codex analysis was fully offline.

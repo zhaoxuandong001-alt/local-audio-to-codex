@@ -1,4 +1,4 @@
 interface:
   display_name: "Local Audio to Codex"
-  short_description: "Transcribe local audio and turn it into action"
+  short_description: "Transcribe local audio with optional speaker labels"
   default_prompt: "Use $local-audio-to-codex to transcribe my latest local recording and create a meeting summary with action items."
