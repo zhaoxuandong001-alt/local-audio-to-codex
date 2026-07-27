@@ -1,9 +1,9 @@
 ---
-name: local-audio-to-ai
-description: Transcribe local meeting recordings and voice memos with the bundled faster-whisper script, optionally add generic speaker labels with pyannote, then turn the transcript into a faithful summary, decisions, action items, open questions, email drafts, or other AI-ready deliverables. Use for local mp3, wav, m4a, mp4, aac, flac, ogg, or wma files, or when the user already has a transcript to analyze. Do not use for live calls, cloud transcription, or real-name voice identification.
+name: audio-to-brief
+description: Turn local meeting recordings and voice memos into timestamped transcripts and faithful briefs with decisions, action items, open questions, or follow-up drafts. Use the bundled faster-whisper script and optionally add generic speaker labels with pyannote. Use for local mp3, wav, m4a, mp4, aac, flac, ogg, or wma files, or when the user already has a transcript to summarize. Do not use for live calls, cloud transcription, or real-name voice identification.
 ---
 
-# Local Audio to AI
+# Audio to Brief
 
 Turn a local recording into a timestamped transcript, then convert that transcript into useful work without inventing details.
 
@@ -20,7 +20,7 @@ Turn a local recording into a timestamped transcript, then convert that transcri
    - Never commit recordings, transcripts, tokens, or generated meeting data unless the user explicitly requests it.
 
 3. Select Python.
-   - In a cloned Windows repository, prefer `%LocalAppData%/LocalAudioToAI/venv/Scripts/python.exe` when it exists.
+   - In a cloned Windows repository, prefer `%LocalAppData%/AudioToBrief/venv/Scripts/python.exe` when it exists.
    - Otherwise use Python 3.11 or 3.12 with `faster-whisper` installed.
    - When working from a cloned repository, use `install_windows.bat` if setup is needed.
    - When the skill is installed by itself, install `scripts/requirements.txt` into a user-approved virtual environment before running transcription.
@@ -49,13 +49,13 @@ Turn a local recording into a timestamped transcript, then convert that transcri
    - Use the source transcript as evidence for every conclusion.
 
 6. Produce the requested deliverable.
-   - For a meeting summary, include: overview, main topics, decisions, action items, open questions, and follow-ups.
+   - For a meeting brief, include: overview, main topics, decisions, action items, open questions, and follow-ups.
    - For action items, include owner and deadline only when stated. Otherwise write `Not specified`.
    - For an email, test script, report, or checklist, preserve the facts from the transcript and clearly label recommendations.
    - Match the user's requested language. If none is requested, use the transcript language.
 
 7. Save the result beside the run output when a file deliverable is useful.
-   - Use `meeting_summary.md` for the standard meeting-summary output.
+   - Use `meeting_brief.md` for the standard meeting-brief output.
    - Keep generated work inside the selected output directory.
 
 ## Completion check

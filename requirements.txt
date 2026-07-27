@@ -1,1 +1,1 @@
--r skills/local-audio-to-ai/scripts/requirements.txt
+-r skills/audio-to-brief/scripts/requirements.txt
