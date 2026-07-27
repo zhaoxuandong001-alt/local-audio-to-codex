@@ -8,7 +8,7 @@ if not defined PYTHON_EXE if exist "%LocalAppData%\Programs\Python\Python312\pyt
 if not defined PYTHON_EXE if exist "%LocalAppData%\Programs\Python\Python310\python.exe" set "PYTHON_EXE=%LocalAppData%\Programs\Python\Python310\python.exe"
 if not defined PYTHON_EXE set "PYTHON_EXE=python"
 
-set "VENV_DIR=%LocalAppData%\LocalAudioToCodex\venv"
+set "VENV_DIR=%LocalAppData%\LocalAudioToAI\venv"
 set "VENV_PYTHON=%VENV_DIR%\Scripts\python.exe"
 
 "%PYTHON_EXE%" --version >nul 2>&1
@@ -21,7 +21,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-"%PYTHON_EXE%" -c "import sys; raise SystemExit(0 if (3, 10) ^<= sys.version_info ^< (3, 13) else 1)"
+"%PYTHON_EXE%" -c "import sys; raise SystemExit(0 if sys.version_info[:2] in ((3, 10), (3, 11), (3, 12)) else 1)"
 if errorlevel 1 (
   echo.
   echo Python 3.10, 3.11, or 3.12 is required. Python 3.11 is recommended.

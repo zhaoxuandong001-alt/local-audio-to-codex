@@ -1,1 +1,1 @@
--r skills/local-audio-to-codex/scripts/requirements-speakers.txt
+-r skills/local-audio-to-ai/scripts/requirements-speakers.txt

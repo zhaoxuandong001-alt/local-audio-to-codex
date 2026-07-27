@@ -1,12 +1,12 @@
-# Local Audio to Codex
+# Local Audio to AI
 
-A local-first Windows workflow that turns meeting recordings and voice memos into timestamped transcripts, structured JSON, and Codex-ready source material.
+A local-first Windows workflow that turns meeting recordings and voice memos into timestamped transcripts, structured JSON, and source material ready for any AI platform.
 
 ```text
-recording -> local faster-whisper -> optional pyannote speaker labels -> transcript + JSON -> Codex
+recording -> local faster-whisper -> optional pyannote speaker labels -> transcript + JSON -> any AI platform
 ```
 
-Drop in an audio file, run one Windows launcher, and ask Codex to turn the transcript into a meeting summary, decisions, action items, a follow-up email, a test script, or a structured report.
+Drop in an audio file, run one Windows launcher, then use the transcript with ChatGPT, Claude, Gemini, Codex, a local model, or your own AI automation to create summaries, decisions, action items, follow-up emails, test scripts, or structured reports.
 
 ## What it does
 
@@ -15,15 +15,16 @@ Drop in an audio file, run one Windows launcher, and ask Codex to turn the trans
 - Automatically uses the newest file in `recordings/` when no path is supplied.
 - Uses a CUDA GPU when available and falls back to CPU automatically.
 - Optionally adds generic `Speaker 1`, `Speaker 2`, ... labels with pyannote.
-- Writes a timestamped transcript and machine-readable segment JSON.
-- Includes a Codex skill that turns the transcript into faithful, structured follow-up work.
+- Writes a timestamped plain-text transcript and machine-readable JSON.
+- Produces platform-neutral files that can be used with hosted AI services, local models, or custom workflows.
+- Includes an optional Codex skill integration without making Codex a requirement.
 - Keeps recordings, transcripts, generated outputs, and local environments out of Git.
 
 ## Privacy boundary
 
 The source audio is processed locally by faster-whisper and, when enabled, pyannote. It is not sent to a transcription API. The optional Hugging Face token is used to download the pyannote model and is not written to output files by this project.
 
-When you ask Codex to analyze the transcript, the transcript text is processed through your configured Codex environment. This project is local-first, not a claim that the complete Codex analysis step is offline. Review your account and organization policies before processing sensitive material.
+If you upload or paste a transcript into an AI platform, that platform processes the transcript under its own account, retention, and privacy policies. You can keep the analysis local by using the generated text or JSON with a local model instead.
 
 ## Requirements
 
@@ -34,7 +35,7 @@ When you ask Codex to analyze the transcript, the transcript text is processed t
 
 Optional speaker labels also require a free Hugging Face account, acceptance of the Community-1 model terms, and a Hugging Face access token. The optional install is much larger because pyannote uses PyTorch.
 
-No OpenAI API key is required. The transcription step does not call the OpenAI API.
+No OpenAI API key or AI-platform account is required for transcription.
 
 ## Quick start
 
@@ -42,7 +43,7 @@ No OpenAI API key is required. The transcription step does not call the OpenAI A
 2. Double-click `install_windows.bat` once.
 3. Put a recording in `recordings/`.
 4. Double-click `run_windows.bat`.
-5. Open `outputs/latest_transcript.txt` or ask Codex to analyze it.
+5. Open `outputs/latest_transcript.txt` or provide it to your preferred AI tool.
 
 The default model is `small`. The first run downloads the model, so it takes longer than later runs.
 
@@ -59,9 +60,9 @@ The normal install stays lightweight and does not install or run pyannote. To ad
 
 The equivalent PowerShell command is:
 
-   ```powershell
-   .\run_windows.bat --speaker-labels
-   ```
+```powershell
+.\run_windows.bat --speaker-labels
+```
 
 The script checks `HF_TOKEN`, the Hugging Face login cache, and then a secure interactive prompt. When the number of people is known, supply it for more predictable diarization:
 
@@ -71,28 +72,52 @@ The script checks `HF_TOKEN`, the Hugging Face login cache, and then a secure in
 
 Without `--speaker-labels`, transcription behaves exactly like the base faster-whisper workflow. Speaker labels distinguish voices; they do not determine anyone's real name.
 
-## Install the Codex skill from GitHub
+## Use with any AI platform
 
-Paste this into Codex:
+The output is ordinary UTF-8 text and JSON, so there is no required AI vendor or SDK. You can:
+
+- upload `outputs/latest_transcript.txt` to an AI chat or workspace;
+- paste selected passages into a prompt;
+- send `outputs/latest_segments.json` through your preferred platform's API;
+- analyze either file with a local model; or
+- use the transcript directly without any AI analysis.
+
+Example prompts:
 
 ```text
-Use $skill-installer to install the skill from https://github.com/zhaoxuandong001-alt/local-audio-to-codex/tree/main/skills/local-audio-to-codex
+Summarize this meeting and list decisions, owners, deadlines, and open questions.
+```
+
+```text
+Turn this voice memo into a concise follow-up email. Separate facts from recommendations.
+```
+
+```text
+Create a phone-ready test script from this onboarding transcript.
+```
+
+## Optional Codex integration
+
+The core transcription workflow does not require Codex. Codex users can optionally install the bundled skill from GitHub:
+
+```text
+Use $skill-installer to install the skill from https://github.com/zhaoxuandong001-alt/local-audio-to-ai/tree/main/skills/local-audio-to-ai
 ```
 
 On the next turn, invoke it directly:
 
 ```text
-Use $local-audio-to-codex to transcribe my latest recording and create a meeting summary with action items.
+Use $local-audio-to-ai to transcribe my latest recording and create a meeting summary with action items.
 ```
 
-The repository also includes a skills-only plugin manifest under `.codex-plugin/` for plugin packaging and distribution.
+The repository also includes a skills-only manifest under `.codex-plugin/` for optional Codex plugin packaging.
 
 ## Command-line use
 
 After running the installer, the tool environment is stored outside OneDrive to avoid Windows path-length and sync problems:
 
 ```powershell
-& "$env:LocalAppData\LocalAudioToCodex\venv\Scripts\python.exe" .\skills\local-audio-to-codex\scripts\transcribe.py "C:\path\to\meeting.m4a" --output-dir .\outputs
+& "$env:LocalAppData\LocalAudioToAI\venv\Scripts\python.exe" .\skills\local-audio-to-ai\scripts\transcribe.py "C:\path\to\meeting.m4a" --output-dir .\outputs
 ```
 
 Useful options:
@@ -125,27 +150,13 @@ outputs/
 
 The JSON contains the source filename, detected language, model, device, timestamps, and transcript segments. When speaker labels are enabled, it also records the generic label for each segment, speaker count, pyannote model, and diarization device. It intentionally stores only the source filename, not the original absolute path or Hugging Face token.
 
-## Example Codex requests
-
-```text
-Summarize this meeting and list decisions, owners, deadlines, and open questions.
-```
-
-```text
-Turn this voice memo into a concise follow-up email. Separate facts from recommendations.
-```
-
-```text
-Create a phone-ready test script from this onboarding transcript.
-```
-
 ## Current limitations
 
-- Version 0.2 is focused on Windows.
+- Version 0.3 is focused on Windows.
 - Speaker diarization is optional and may make mistakes, especially with overlapping speech, short turns, or similar voices.
 - Generic speaker labels do not identify people's real names.
 - Speech recognition can mishear names, numbers, and specialist terms.
-- Codex should not guess missing owners, deadlines, or speaker identities.
+- AI tools should not guess missing owners, deadlines, or speaker identities.
 - Processing time depends heavily on recording length, model size, CPU, and GPU.
 
 ## Project origin

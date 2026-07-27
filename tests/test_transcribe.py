@@ -11,7 +11,7 @@ from unittest import mock
 SCRIPT = (
     Path(__file__).resolve().parents[1]
     / "skills"
-    / "local-audio-to-codex"
+    / "local-audio-to-ai"
     / "scripts"
     / "transcribe.py"
 )

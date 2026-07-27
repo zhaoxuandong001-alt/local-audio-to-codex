@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "VENV_PYTHON=%LocalAppData%\LocalAudioToCodex\venv\Scripts\python.exe"
+set "VENV_PYTHON=%LocalAppData%\LocalAudioToAI\venv\Scripts\python.exe"
 if not exist "%VENV_PYTHON%" (
   echo.
   echo The base environment is missing. Run install_windows.bat first.
